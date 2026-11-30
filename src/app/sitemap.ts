@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/config/site";
+import { product } from "@/config/product";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: `${site.siteUrl}/`, changeFrequency: "monthly", priority: 1 }];
+  return [{ url: `${product.siteUrl}/`, changeFrequency: "monthly", priority: 1 }];
 }

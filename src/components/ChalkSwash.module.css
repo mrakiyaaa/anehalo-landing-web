@@ -1,0 +1,11 @@
+.swash {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--swash-sky);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.swash[data-color="lilac"] { stroke: var(--swash-lilac); }

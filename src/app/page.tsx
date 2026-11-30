@@ -1,31 +1,25 @@
-import { DownloadPanel } from "@/components/DownloadPanel";
+import { Download } from "@/components/Download";
 import { Faq } from "@/components/Faq";
-import { FeatureGrid } from "@/components/FeatureGrid";
-import { FeatureTabs } from "@/components/FeatureTabs";
+import { Features } from "@/components/Features";
 import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
-import { IconSprite } from "@/components/Icons";
-import { Nav } from "@/components/Nav";
 import { Shortcuts } from "@/components/Shortcuts";
+import { Steps } from "@/components/Steps";
 
 export default function Home() {
   return (
     <>
-      <IconSprite />
-      <Nav />
-      <div id="top" />
-      <Hero />
-      <main>
-        <section id="features" className="block" aria-labelledby="featuresTitle">
-          <div className="head">
-            <h2 id="featuresTitle">Open it. Type. Done.</h2>
-            <p>Anehalo is made for the moment you just need to write something down.</p>
-          </div>
-          <FeatureTabs />
-        </section>
-        <FeatureGrid />
+      <a className="skip-link" href="#main">
+        Skip to main content
+      </a>
+      <Header />
+      <main id="main" tabIndex={-1}>
+        <Hero />
+        <Steps />
+        <Features />
         <Shortcuts />
-        <DownloadPanel />
+        <Download />
         <Faq />
       </main>
       <Footer />

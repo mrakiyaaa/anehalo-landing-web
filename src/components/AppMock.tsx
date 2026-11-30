@@ -1,123 +1,91 @@
-"use client";
+import { Check, Folder, Link, Minus, NotebookText, Search, Square, X } from "lucide-react";
+import Image from "next/image";
+import { product } from "@/config/product";
+import { mockFolders, mockNotes } from "@/content/mockup";
+import styles from "./AppMock.module.css";
 
-import { useEffect, useState } from "react";
-import { Icon, type IconName } from "./Icons";
-import { WindowBar } from "./WindowBar";
-
-type Tone = "sky" | "mint" | "lilac" | "rose" | "butter";
-
-const folders: { name: string; count: number; tone?: Tone; icon: IconName }[] = [
-  { name: "All notes", count: 8, icon: "all" },
-  { name: "Work", count: 3, tone: "sky", icon: "folder" },
-  { name: "Study", count: 1, tone: "mint", icon: "folder" },
-  { name: "Projects", count: 2, tone: "lilac", icon: "folder" },
-  { name: "Gym", count: 1, tone: "rose", icon: "folder" },
-  { name: "Ideas", count: 1, tone: "butter", icon: "folder" },
-];
-
-const notes: { title: string; text: string; link?: string; folder: string; tone: Tone; when: string }[] = [
-  { title: "Sprint demo on Friday", text: "Show the new login flow, then link the test cases.", folder: "Work", tone: "sky", when: "Just now" },
-  { title: "Login flow test cases", text: "Valid, invalid and locked-account paths.", link: "Playwright locators", folder: "Work", tone: "sky", when: "12 min ago" },
-  { title: "ISTQB revision", text: "Equivalence partitioning, boundary values, decision tables.", folder: "Study", tone: "mint", when: "Yesterday" },
-  { title: "Anehalo feature list", text: "Auto-save, /page links, PDF export, dark mode.", link: "Anehalo build phases", folder: "Projects", tone: "lilac", when: "2 days ago" },
-  { title: "Push day", text: "Bench 4x8, incline press 3x10, lateral raises 3x15.", folder: "Gym", tone: "rose", when: "Sunday" },
-  { title: "App name ideas", text: "Short, soft, easy to type.", folder: "Ideas", tone: "butter", when: "31 Oct" },
-];
-
-/** Shows the auto-save rhythm: "Saving…" for a moment every few seconds. Off when motion is reduced. */
-function useSaveLoop() {
-  const [saving, setSaving] = useState(false);
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let done: ReturnType<typeof setTimeout> | undefined;
-    const loop = setInterval(() => {
-      setSaving(true);
-      done = setTimeout(() => setSaving(false), 900);
-    }, 5200);
-    return () => {
-      clearInterval(loop);
-      clearTimeout(done);
-    };
-  }, []);
-  return saving;
-}
-
+/** Stands in for a screenshot: it scales with its container like an image and is announced as one. */
 export function AppMock() {
-  const saving = useSaveLoop();
-
   return (
     <div
-      className="mock"
+      className={styles.frame}
       role="img"
-      aria-label="The Anehalo home screen in a Windows window, with a folder list, a note being typed, and recent notes as colored cards."
+      aria-label={`The ${product.name} home screen in a Windows window, with a folder list, a note being typed, and recent notes as colored cards.`}
     >
-      <WindowBar />
-      <div className="m-side">
-        <div className="m-search">
-          <Icon name="search" />
-          Search notes
+      <div className={styles.window}>
+        <div className={styles.titleBar}>
+          <span className={styles.appName}>
+            <Image src="/brand/chalk-app-icon.webp" width={20} height={20} alt="" />
+            {product.name}
+          </span>
+          <span className={styles.controls}>
+            <Minus />
+            <Square />
+            <X />
+          </span>
         </div>
-        <div className="m-quick">
-          <span>+ Quick note</span>
-          <small>Ctrl Alt N</small>
-        </div>
-        <div className="m-label">Folders</div>
-        {folders.map((folder, index) => (
-          <div
-            key={folder.name}
-            className={["m-folder", index === 0 && "on", folder.tone && `tone-${folder.tone}`].filter(Boolean).join(" ")}
-          >
-            <span className="fi">
-              <Icon name={folder.icon} />
-            </span>
-            <b>{folder.name}</b>
-            <i>{folder.count}</i>
+        <div className={styles.sidebar}>
+          <div className={styles.search}>
+            <Search />
+            Search notes
           </div>
-        ))}
-      </div>
-      <div className="m-main">
-        <div className="m-hello">
-          <h3>Good afternoon, Nimali</h3>
-          <p>Wednesday, 4 November</p>
-        </div>
-        <div className="m-capture">
-          <p>
-            Sprint demo on Friday. Show the new login flow, then link the test cases.
-            <span className="caret" />
-          </p>
-          <div className="m-foot">
-            <span className="hint">
-              <span className="kbd">/page</span> link a note
-            </span>
-            <span className="status" data-state={saving ? "saving" : "saved"}>
-              <span className="dot">
-                <Icon name="check" />
+          <div className={styles.quickNote}>
+            <span>+ Quick note</span>
+            <small>Ctrl Alt N</small>
+          </div>
+          <div className={styles.label}>Folders</div>
+          {mockFolders.map(({ name, count, color }, index) => (
+            <div key={name} className={styles.folder} data-active={index === 0 || undefined}>
+              <span className={styles.folderIcon} data-chalk={color}>
+                {color ? <Folder /> : <NotebookText />}
               </span>
-              <span>{saving ? "Saving…" : "Saved just now"}</span>
-            </span>
-          </div>
-        </div>
-        <div className="m-head">
-          <h4>Recent notes</h4>
-          <span>8 notes · last edited first</span>
-        </div>
-        <div className="m-grid">
-          {notes.map((note) => (
-            <article key={note.title} className={`m-card tone-${note.tone}`}>
-              <h5>{note.title}</h5>
-              <p>{note.text}</p>
-              {note.link && (
-                <div className="m-link">
-                  <Icon name="link" />
-                  <span>{note.link}</span>
-                </div>
-              )}
-              <div className="m-meta">
-                <span className="chip">{note.folder}</span>
-                <span className="when">{note.when}</span>
-              </div>
-            </article>
+              <span className={styles.folderName}>{name}</span>
+              <span className={styles.aside}>{count}</span>
+            </div>
           ))}
+        </div>
+        <div className={styles.main}>
+          <div>
+            <div className={styles.greeting}>Good afternoon, Nimali</div>
+            <div className={styles.aside}>Wednesday, 4 November</div>
+          </div>
+          <div className={styles.capture}>
+            <div>
+              Sprint demo on Friday. Show the new login flow, then link the test cases.
+              <span className={styles.caret} />
+            </div>
+            <div className={styles.captureFoot}>
+              <span>
+                <span className={styles.key}>/page</span> link a note
+              </span>
+              <span className={styles.saved} data-chalk="mint">
+                <Check />
+                Saved just now
+              </span>
+            </div>
+          </div>
+          <div className={styles.recent}>
+            <span className={styles.recentTitle}>Recent notes</span>
+            <span className={styles.aside}>8 notes · last edited first</span>
+          </div>
+          <div className={styles.grid}>
+            {mockNotes.map(({ title, text, link, folder, color, edited }) => (
+              <div key={title} className={styles.note} data-chalk={color}>
+                <div className={styles.noteTitle}>{title}</div>
+                <div className={styles.noteText}>{text}</div>
+                {link && (
+                  <div className={styles.noteLink}>
+                    <Link />
+                    {link}
+                  </div>
+                )}
+                <div className={styles.noteMeta}>
+                  <span className={styles.noteFolder}>{folder}</span>
+                  <span>{edited}</span>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </div>

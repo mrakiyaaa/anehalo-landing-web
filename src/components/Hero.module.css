@@ -1,0 +1,21 @@
+.hero { display: grid; justify-items: center; gap: 24px; text-align: center; }
+.hero h1 { max-width: 18ch; }
+.lead { max-width: 56ch; font-size: clamp(17px, 2vw, 19px); }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; }
+.facts { color: var(--muted); font-size: 15px; }
+
+.screenshot {
+  width: 100%;
+  max-width: 960px;
+  aspect-ratio: 16 / 9;
+  margin-top: 32px;
+  overflow: hidden;
+  border: 2px solid var(--outline);
+  border-radius: 24px;
+  background-color: var(--card);
+  background-clip: padding-box;
+}
+
+@media (max-width: 520px) {
+  .actions { flex-direction: column; width: 100%; }
+}
