@@ -5,9 +5,8 @@ import type { Theme } from "@/theme/theme";
 type Rgba = { r: number; g: number; b: number; a: number };
 
 const MINIMUM = 4.5;
-const css = readFileSync("src/styles/tokens.css", "utf8").replaceAll("
-", "
-");
+// Git may check the file out with Windows line endings.
+const css = readFileSync("src/styles/tokens.css", "utf8").replaceAll("\r\n", "\n");
 
 function tokens(selector: string): Map<string, string> {
   const block = css.split(`\n${selector} {`)[1]?.split("\n}")[0] ?? "";
