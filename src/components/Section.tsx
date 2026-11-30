@@ -7,6 +7,7 @@ type SectionProps = {
   id?: string;
   labelledBy?: string;
   narrow?: boolean;
+  underNav?: boolean;
   bordered?: "top" | "both";
   children: ReactNode;
 };
@@ -18,6 +19,7 @@ export function Section({
   id,
   labelledBy,
   narrow = false,
+  underNav = false,
   bordered,
   children,
 }: SectionProps) {
@@ -28,6 +30,7 @@ export function Section({
       className={styles.section}
       data-variant={variant}
       data-bordered={bordered}
+      data-under-nav={underNav || undefined}
     >
       <div className={styles.content} data-narrow={narrow || undefined}>
         {children}

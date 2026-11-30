@@ -12,7 +12,7 @@
   text-decoration: none;
 }
 
-.button[data-compact] { min-height: 44px; padding: 8px 20px; font-size: 15px; }
+.button[data-compact] { min-height: 0; padding: 11px 18px; font-size: 15px; white-space: nowrap; }
 .button[data-variant="primary"] { background-color: var(--btn-bg); color: var(--btn-text); }
 .button[data-variant="primary"]:hover { background-color: color-mix(in srgb, var(--btn-bg) 88%, var(--page)); }
 .button[data-variant="outline"] { border-color: var(--outline); color: var(--heading); }
