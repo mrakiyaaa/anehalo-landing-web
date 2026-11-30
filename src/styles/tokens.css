@@ -1,0 +1,125 @@
+/* Registered as colors so a theme change animates once, on :root. A transition on every element would stagger,
+   because each inherited color would start its own. */
+@property --page { syntax: "<color>"; inherits: true; initial-value: #F5F6F8; }
+@property --alt { syntax: "<color>"; inherits: true; initial-value: #EEF0F3; }
+@property --board { syntax: "<color>"; inherits: true; initial-value: #FAFAFB; }
+@property --card { syntax: "<color>"; inherits: true; initial-value: #FFFFFF; }
+@property --note { syntax: "<color>"; inherits: true; initial-value: #FFF6D9; }
+@property --border { syntax: "<color>"; inherits: true; initial-value: #E3E7F0; }
+@property --text { syntax: "<color>"; inherits: true; initial-value: #3A3F47; }
+@property --muted { syntax: "<color>"; inherits: true; initial-value: #5A6170; }
+@property --heading { syntax: "<color>"; inherits: true; initial-value: #1F2329; }
+@property --outline { syntax: "<color>"; inherits: true; initial-value: rgba(31, 35, 41, 0.45); }
+@property --btn-bg { syntax: "<color>"; inherits: true; initial-value: #2F3136; }
+@property --btn-text { syntax: "<color>"; inherits: true; initial-value: #FFFFFF; }
+@property --link { syntax: "<color>"; inherits: true; initial-value: #1D5FAE; }
+@property --sky-chip { syntax: "<color>"; inherits: true; initial-value: #DCEBFA; }
+@property --sky-ink { syntax: "<color>"; inherits: true; initial-value: #1D5FAE; }
+@property --lilac-chip { syntax: "<color>"; inherits: true; initial-value: #ECE5FD; }
+@property --lilac-ink { syntax: "<color>"; inherits: true; initial-value: #5B3FC4; }
+@property --mint-chip { syntax: "<color>"; inherits: true; initial-value: #DDF3E8; }
+@property --mint-ink { syntax: "<color>"; inherits: true; initial-value: #1C6B4D; }
+@property --butter-chip { syntax: "<color>"; inherits: true; initial-value: #FFF1C9; }
+@property --butter-ink { syntax: "<color>"; inherits: true; initial-value: #7A5A00; }
+@property --peach-chip { syntax: "<color>"; inherits: true; initial-value: #FDE6D6; }
+@property --peach-ink { syntax: "<color>"; inherits: true; initial-value: #9A4818; }
+@property --rose-chip { syntax: "<color>"; inherits: true; initial-value: #FCE1E8; }
+@property --rose-ink { syntax: "<color>"; inherits: true; initial-value: #A3304F; }
+/* 0 on the whiteboard, 1 on the blackboard: cross-fades the two chalk shading layers. */
+@property --dark { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+:root {
+  color-scheme: light;
+  --dark: 0;
+  --page: #F5F6F8;
+  --alt: #EEF0F3;
+  --board: #FAFAFB;
+  --card: #FFFFFF;
+  --note: #FFF6D9;
+  --border: #E3E7F0;
+  --text: #3A3F47;
+  --muted: #5A6170;
+  --heading: #1F2329;
+  --outline: rgba(31, 35, 41, 0.45);
+  --btn-bg: #2F3136;
+  --btn-text: #FFFFFF;
+  --link: #1D5FAE;
+  --sky-chip: #DCEBFA;
+  --sky-ink: #1D5FAE;
+  --lilac-chip: #ECE5FD;
+  --lilac-ink: #5B3FC4;
+  --mint-chip: #DDF3E8;
+  --mint-ink: #1C6B4D;
+  --butter-chip: #FFF1C9;
+  --butter-ink: #7A5A00;
+  --peach-chip: #FDE6D6;
+  --peach-ink: #9A4818;
+  --rose-chip: #FCE1E8;
+  --rose-ink: #A3304F;
+  --swash-sky: #7FBDE6;
+  --swash-lilac: #B9A6F2;
+
+  --font-display: var(--font-fredoka), "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --font-body: var(--font-figtree), "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+
+  transition: --dark 300ms,
+    --page 300ms,
+    --alt 300ms,
+    --board 300ms,
+    --card 300ms,
+    --note 300ms,
+    --border 300ms,
+    --text 300ms,
+    --muted 300ms,
+    --heading 300ms,
+    --outline 300ms,
+    --btn-bg 300ms,
+    --btn-text 300ms,
+    --link 300ms,
+    --sky-chip 300ms,
+    --sky-ink 300ms,
+    --lilac-chip 300ms,
+    --lilac-ink 300ms,
+    --mint-chip 300ms,
+    --mint-ink 300ms,
+    --butter-chip 300ms,
+    --butter-ink 300ms,
+    --peach-chip 300ms,
+    --peach-ink 300ms,
+    --rose-chip 300ms,
+    --rose-ink 300ms;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --dark: 1;
+  --page: #16191C;
+  --alt: #1A1D20;
+  --board: #1C1F22;
+  --card: #22262A;
+  --note: #22262A;
+  --border: rgba(236, 239, 241, 0.14);
+  --text: #D5DADF;
+  --muted: #AEB6BE;
+  --heading: #ECEFF1;
+  --outline: rgba(236, 239, 241, 0.55);
+  --btn-bg: #9FD3F0;
+  --btn-text: #0F2A3D;
+  --link: #9FD3F0;
+  --sky-chip: rgba(159, 211, 240, 0.18);
+  --sky-ink: #9FD3F0;
+  --lilac-chip: rgba(201, 184, 255, 0.18);
+  --lilac-ink: #C9B8FF;
+  --mint-chip: rgba(168, 230, 207, 0.18);
+  --mint-ink: #A8E6CF;
+  --butter-chip: rgba(246, 227, 161, 0.18);
+  --butter-ink: #F6E3A1;
+  --peach-chip: rgba(255, 201, 168, 0.18);
+  --peach-ink: #FFC9A8;
+  --rose-chip: rgba(247, 178, 196, 0.18);
+  --rose-ink: #F7B2C4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { transition: none; }
+}

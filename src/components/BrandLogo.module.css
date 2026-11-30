@@ -1,0 +1,4 @@
+.whiteboard, .blackboard { max-width: 100%; height: auto; }
+.blackboard { display: none; }
+:global([data-theme="dark"]) .blackboard { display: block; }
+:global([data-theme="dark"]) .whiteboard { display: none; }

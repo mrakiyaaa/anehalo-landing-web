@@ -1,26 +1,30 @@
-import { site } from "@/config/site";
+import { shortcuts } from "@/content/shortcuts";
+import { numberWord } from "@/lib/numberWord";
+import { Section } from "./Section";
+import { SectionHeading } from "./SectionHeading";
+import styles from "./Shortcuts.module.css";
 
 export function Shortcuts() {
   return (
-    <section id="shortcuts" className="block" aria-labelledby="shortcutsTitle">
-      <div className="head">
-        <h2 id="shortcutsTitle">Keyboard first</h2>
-        <p>Six shortcuts cover most of a day with your notes.</p>
-      </div>
-      <div className="short">
-        {site.shortcuts.map((shortcut) => (
-          <div key={shortcut.label} className="shortcut card">
-            <div className="keys">
-              {shortcut.keys.map((key) => (
-                <span key={key} className="k">
-                  {key}
-                </span>
+    <Section variant="board" id="shortcuts" labelledBy="shortcuts-title" narrow>
+      <SectionHeading
+        id="shortcuts-title"
+        title="Keyboard first"
+        note={`${numberWord(shortcuts.length)} shortcuts cover almost everything.`}
+        swash={{ color: "sky", width: 180 }}
+      />
+      <ul className={styles.list}>
+        {shortcuts.map(({ action, keys }) => (
+          <li key={action} className={styles.row}>
+            <span>{action}</span>
+            <span className={styles.keys}>
+              {keys.map((key) => (
+                <kbd key={key}>{key}</kbd>
               ))}
-            </div>
-            <span className="what">{shortcut.label}</span>
-          </div>
+            </span>
+          </li>
         ))}
-      </div>
-    </section>
+      </ul>
+    </Section>
   );
 }

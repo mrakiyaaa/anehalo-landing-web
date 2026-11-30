@@ -1,0 +1,25 @@
+.list { display: grid; gap: 12px; }
+.card { border: 1px solid var(--border); border-radius: 18px; background-color: var(--card); }
+
+.card summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  border-radius: 17px;
+  color: var(--heading);
+  font-weight: 600;
+  font-size: 17px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.card summary::-webkit-details-marker { display: none; }
+.card p { padding: 0 22px 20px; }
+.marker { flex: none; color: var(--muted); transition: transform 200ms ease; }
+.card[open] .marker { transform: rotate(45deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .marker { transition: none; }
+}
