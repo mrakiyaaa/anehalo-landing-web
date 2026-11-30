@@ -50,6 +50,7 @@ const surfaces = ["page", "alt", "board", "card", "note"];
 const pairs: [string, string, string][] = [
   ...["text", "muted", "heading", "link"].flatMap((text) => surfaces.map((on): [string, string, string] => [text, on, on])),
   ["btn-text", "btn-bg", "page"],
+  ["heading", "nav-bg", "page"],
   ...colors.map((color): [string, string, string] => [`${color}-ink`, `${color}-chip`, "card"]),
   ...colors.map((color): [string, string, string] => ["text", `${color}-chip`, "page"]),
   ...colors.map((color): [string, string, string] => [`${color}-ink`, "card", "card"]),

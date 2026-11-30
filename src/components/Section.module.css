@@ -9,6 +9,7 @@
 .section[data-variant="board"] { background-color: var(--board); }
 .section[data-bordered] { border-top: 1px solid var(--border); }
 .section[data-bordered="both"] { border-bottom: 1px solid var(--border); }
+.section[data-under-nav] { padding-top: 136px; }
 footer.section { padding-block: 56px; }
 
 /* Gradients can't transition, so each theme's shading has its own layer and they cross-fade. */

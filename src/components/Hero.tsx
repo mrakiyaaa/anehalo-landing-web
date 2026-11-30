@@ -8,7 +8,7 @@ import { Section } from "./Section";
 
 export function Hero() {
   return (
-    <Section variant="board" labelledBy="hero-title">
+    <Section variant="board" labelledBy="hero-title" underNav>
       <div className={styles.hero}>
         <BrandLogo height={225} highPriority />
         <h1 id="hero-title">Notes and diagrams that save themselves.</h1>

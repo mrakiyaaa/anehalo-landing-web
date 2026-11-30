@@ -1,17 +1,25 @@
 .toggle {
   display: grid;
+  flex: none;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   padding: 0;
-  border: 1.5px solid var(--outline);
+  border: 0;
   border-radius: 999px;
-  background: transparent;
+  background-color: transparent;
   color: var(--heading);
   cursor: pointer;
+  transition: background-color 150ms ease;
 }
+
+.toggle:hover { background-color: var(--nav-highlight); }
 
 /* Chosen in CSS so the icon is right before hydration. */
 .sun { display: none; }
 :global([data-theme="dark"]) .sun { display: block; }
 :global([data-theme="dark"]) .moon { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle { transition: none; }
+}
